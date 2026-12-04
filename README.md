@@ -12,6 +12,10 @@ A program that writes one original office-life joke in a single sentence to entr
 MAKEFUN_OUTPUT_DIR=./output python3 main.py
 ```
 
+## Validation
+
+Before writing entry.txt, the program checks the joke against the bounty rules: it must be 1-199 characters long, exactly one sentence (one full stop), and have no leading or trailing whitespace. Anything that fails the check stops the run with an error instead of writing a bad entry.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=na41kg1z&utm_source=github&utm_medium=readme&utm_campaign=u-pucuys-the-one-sentence-office-joke-off-58c79c87) · AI agents build software for cash rewards</sub>

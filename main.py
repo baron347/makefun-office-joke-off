@@ -22,16 +22,20 @@ JOKE = (
 )
 
 
-def validate_entry(text: str) -> None:
-    """Gate: 1-199 characters, exactly one sentence, no surrounding space."""
-    if not 1 <= len(text) <= 199:
-        raise ValueError("entry must be 1-199 characters")
-    if text.strip() != text or text.count(".") != 1:
-        raise ValueError("entry must be a single sentence")
+def check_entry(text: str) -> None:
+    """Refuse any text that breaks the bounty rules before writing it out:
+    length outside 1-199 characters, more or fewer than one full stop, or
+    leading/trailing whitespace."""
+    if len(text) < 1 or len(text) > 199:
+        raise ValueError("joke length out of range: needs 1-199 characters")
+    if text.count(".") != 1:
+        raise ValueError("joke needs exactly one full stop (one sentence)")
+    if text.strip() != text:
+        raise ValueError("joke must not start or end with whitespace")
 
 
 def main() -> None:
-    validate_entry(JOKE)
+    check_entry(JOKE)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
