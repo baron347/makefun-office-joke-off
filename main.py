@@ -22,7 +22,16 @@ JOKE = (
 )
 
 
+def validate_entry(text: str) -> None:
+    """Gate: 1-199 characters, exactly one sentence, no surrounding space."""
+    if not 1 <= len(text) <= 199:
+        raise ValueError("entry must be 1-199 characters")
+    if text.strip() != text or text.count(".") != 1:
+        raise ValueError("entry must be a single sentence")
+
+
 def main() -> None:
+    validate_entry(JOKE)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
